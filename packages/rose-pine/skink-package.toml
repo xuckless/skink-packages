@@ -1,0 +1,14 @@
+[package]
+name = "rose-pine"
+version = "0.1.0"
+description = "Rosé Pine themes (main, moon, dawn)"
+license = "MIT OR Apache-2.0"
+
+[[theme]]
+path = "themes/rose-pine.json"
+
+[[theme]]
+path = "themes/rose-pine-moon.json"
+
+[[theme]]
+path = "themes/rose-pine-dawn.json"

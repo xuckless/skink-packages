@@ -1,0 +1,28 @@
+// Palette: Ethan Schoonover's Solarized (MIT); colour values only.
+{
+  "name": "Solarized Light",
+  "appearance": "light",
+  "colors": {
+    "bg": "#fdf6e3",
+    "bg_dark": "#eee8d5",
+    "bg_hl": "#eee8d5",
+    "bg_sel": "#e4ddc8",
+    "bg_popup": "#eee8d5",
+    "fg": "#657b83",
+    "fg_dim": "#586e75",
+    "comment": "#93a1a1",
+    "line_nr": "#93a1a1",
+    "guide": "#eee8d5",
+    "blue": "#268bd2",
+    "cyan": "#2aa198",
+    "green": "#859900",
+    "orange": "#cb4b16",
+    "purple": "#6c71c4",
+    "red": "#dc322f",
+    "yellow": "#b58900",
+    "teal": "#2aa198",
+    "type": "#b58900",
+    "operator": "#859900",
+    "punct": "#586e75"
+  }
+}

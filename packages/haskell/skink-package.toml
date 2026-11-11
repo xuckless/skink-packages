@@ -1,0 +1,18 @@
+[package]
+name = "haskell"
+version = "0.1.0"
+description = "Haskell: grammar, and haskell-language-server when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "haskell"
+wasm = "grammars/haskell.wasm"
+highlights = "queries/haskell/highlights.scm"
+extensions = ["hs"]
+aliases = ["hs"]
+
+[[lsp]]
+language = "haskell"
+command = ["haskell-language-server-wrapper", "--lsp"]
+extensions = ["hs"]
+root-markers = ["stack.yaml", "cabal.project", "hie.yaml"]

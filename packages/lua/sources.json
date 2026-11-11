@@ -1,0 +1,8 @@
+{
+  "lua": {
+    "crate": "tree-sitter-lua",
+    "version": "0.5.0",
+    "sub": "",
+    "license": "MIT"
+  }
+}

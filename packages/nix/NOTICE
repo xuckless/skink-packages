@@ -1,0 +1,5 @@
+nix: third-party parts
+
+- grammar nix (grammars/nix.wasm, built from source) and queries/nix/: crates.io tree-sitter-nix 0.3.0, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

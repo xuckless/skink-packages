@@ -1,0 +1,19 @@
+[package]
+name = "ruby"
+version = "0.1.0"
+description = "Ruby: grammar, and ruby-lsp when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "ruby"
+wasm = "grammars/ruby.wasm"
+highlights = "queries/ruby/highlights.scm"
+extensions = ["rb", "rake", "gemspec", "ru"]
+file-names = ["Rakefile", "Gemfile", "Guardfile", "Vagrantfile"]
+aliases = ["rb"]
+
+[[lsp]]
+language = "ruby"
+command = ["ruby-lsp"]
+extensions = ["rb", "rake", "gemspec", "ru"]
+root-markers = ["Gemfile"]

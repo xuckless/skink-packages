@@ -1,0 +1,18 @@
+[package]
+name = "svelte"
+version = "0.1.0"
+description = "Svelte: grammar, and svelte-language-server when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "svelte"
+wasm = "grammars/svelte.wasm"
+highlights = "queries/svelte/highlights.scm"
+injections = "queries/svelte/injections.scm"
+extensions = ["svelte"]
+
+[[lsp]]
+language = "svelte"
+command = ["svelteserver", "--stdio"]
+extensions = ["svelte"]
+root-markers = ["svelte.config.js", "package.json"]

@@ -1,0 +1,12 @@
+[package]
+name = "html"
+version = "0.1.0"
+description = "HTML: grammar (with <script> and <style>)"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "html"
+wasm = "grammars/html.wasm"
+highlights = "queries/html/highlights.scm"
+injections = "queries/html/injections.scm"
+extensions = ["html", "htm", "xhtml"]

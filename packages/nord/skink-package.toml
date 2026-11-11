@@ -1,0 +1,8 @@
+[package]
+name = "nord"
+version = "0.1.0"
+description = "Nord theme"
+license = "MIT OR Apache-2.0"
+
+[[theme]]
+path = "themes/nord.json"

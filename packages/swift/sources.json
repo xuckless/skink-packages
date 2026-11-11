@@ -1,0 +1,8 @@
+{
+  "swift": {
+    "crate": "tree-sitter-swift",
+    "version": "0.7.4",
+    "sub": "",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,5 @@
+xml: third-party parts
+
+- grammar xml (grammars/xml.wasm, built from source) and queries/xml/: crates.io tree-sitter-xml 0.7.0, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

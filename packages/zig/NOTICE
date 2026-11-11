@@ -1,0 +1,6 @@
+zig: third-party parts
+
+- grammar zig (grammars/zig.wasm, built from source) and queries/zig/: crates.io tree-sitter-zig 1.1.2, MIT
+- tool zls: downloaded at install time from https://github.com/zigtools/zls (MIT), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

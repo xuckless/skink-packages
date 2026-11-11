@@ -1,0 +1,28 @@
+// Palette: dracula/dracula-theme (MIT); colour values only.
+{
+  "name": "Dracula",
+  "appearance": "dark",
+  "colors": {
+    "bg": "#282a36",
+    "bg_dark": "#21222c",
+    "bg_hl": "#343746",
+    "bg_sel": "#44475a",
+    "bg_popup": "#21222c",
+    "fg": "#f8f8f2",
+    "fg_dim": "#e0e0da",
+    "comment": "#6272a4",
+    "line_nr": "#6272a4",
+    "guide": "#343746",
+    "blue": "#bd93f9",
+    "cyan": "#8be9fd",
+    "green": "#50fa7b",
+    "orange": "#ffb86c",
+    "purple": "#ff79c6",
+    "red": "#ff5555",
+    "yellow": "#f1fa8c",
+    "teal": "#8be9fd",
+    "type": "#8be9fd",
+    "operator": "#ff79c6",
+    "punct": "#f8f8f2"
+  }
+}

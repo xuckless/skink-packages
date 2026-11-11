@@ -1,0 +1,8 @@
+{
+  "c_sharp": {
+    "crate": "tree-sitter-c-sharp",
+    "version": "0.23.5",
+    "sub": "",
+    "license": "MIT"
+  }
+}

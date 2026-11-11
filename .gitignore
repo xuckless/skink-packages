@@ -1,0 +1,4 @@
+.cache/
+dist/
+packages/*/grammars/*.wasm
+__pycache__/

@@ -1,0 +1,28 @@
+// Palette: rose-pine/palette (MIT); colour values only.
+{
+  "name": "Rosé Pine",
+  "appearance": "dark",
+  "colors": {
+    "bg": "#191724",
+    "bg_dark": "#1f1d2e",
+    "bg_hl": "#21202e",
+    "bg_sel": "#403d52",
+    "bg_popup": "#1f1d2e",
+    "fg": "#e0def4",
+    "fg_dim": "#908caa",
+    "comment": "#6e6a86",
+    "line_nr": "#524f67",
+    "guide": "#26233a",
+    "blue": "#31748f",
+    "cyan": "#9ccfd8",
+    "green": "#31748f",
+    "orange": "#ebbcba",
+    "purple": "#c4a7e7",
+    "red": "#eb6f92",
+    "yellow": "#f6c177",
+    "teal": "#9ccfd8",
+    "type": "#9ccfd8",
+    "operator": "#908caa",
+    "punct": "#908caa"
+  }
+}

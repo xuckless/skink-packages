@@ -1,0 +1,8 @@
+{
+  "elixir": {
+    "crate": "tree-sitter-elixir",
+    "version": "0.3.5",
+    "sub": "",
+    "license": "Apache-2.0"
+  }
+}

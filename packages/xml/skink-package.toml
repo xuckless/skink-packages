@@ -1,0 +1,12 @@
+[package]
+name = "xml"
+version = "0.1.0"
+description = "XML and SVG: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "xml"
+wasm = "grammars/xml.wasm"
+highlights = "queries/xml/highlights.scm"
+extensions = ["xml", "xsd", "xsl", "xslt", "svg", "plist", "csproj", "fsproj", "vcxproj"]
+aliases = ["svg"]

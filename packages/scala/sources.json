@@ -1,0 +1,8 @@
+{
+  "scala": {
+    "crate": "tree-sitter-scala",
+    "version": "0.26.9",
+    "sub": "",
+    "license": "MIT"
+  }
+}

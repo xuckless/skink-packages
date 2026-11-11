@@ -1,0 +1,8 @@
+{
+  "xml": {
+    "crate": "tree-sitter-xml",
+    "version": "0.7.0",
+    "sub": "xml",
+    "license": "MIT"
+  }
+}

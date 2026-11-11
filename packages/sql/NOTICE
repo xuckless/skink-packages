@@ -1,0 +1,5 @@
+sql: third-party parts
+
+- grammar sql (grammars/sql.wasm, built from source) and queries/sql/: crates.io tree-sitter-sequel 0.3.11, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

@@ -1,0 +1,5 @@
+csharp: third-party parts
+
+- grammar c_sharp (grammars/c_sharp.wasm, built from source) and queries/c_sharp/: crates.io tree-sitter-c-sharp 0.23.5, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

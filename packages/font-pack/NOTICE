@@ -1,0 +1,7 @@
+font-pack: third-party parts
+
+- font JetBrainsMono Nerd Font Mono: downloaded at install time from the Nerd Fonts release (OFL-1.1; Nerd Fonts patcher MIT), not stored here
+- font FiraCode Nerd Font Mono: downloaded at install time from the Nerd Fonts release (OFL-1.1; Nerd Fonts patcher MIT), not stored here
+- font Hack Nerd Font Mono: downloaded at install time from the Nerd Fonts release (MIT (Hack) + Bitstream Vera License; Nerd Fonts patcher MIT), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

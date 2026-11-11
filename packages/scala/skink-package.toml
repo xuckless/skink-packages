@@ -1,0 +1,17 @@
+[package]
+name = "scala"
+version = "0.1.0"
+description = "Scala: grammar, and Metals when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "scala"
+wasm = "grammars/scala.wasm"
+highlights = "queries/scala/highlights.scm"
+extensions = ["scala", "sc", "sbt"]
+
+[[lsp]]
+language = "scala"
+command = ["metals"]
+extensions = ["scala", "sc", "sbt"]
+root-markers = ["build.sbt", "build.sc", "build.mill"]

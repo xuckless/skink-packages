@@ -1,0 +1,18 @@
+[package]
+name = "php"
+version = "0.1.0"
+description = "PHP: grammar, and phpactor when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "php"
+wasm = "grammars/php.wasm"
+highlights = "queries/php/highlights.scm"
+injections = "queries/php/injections.scm"
+extensions = ["php", "phtml"]
+
+[[lsp]]
+language = "php"
+command = ["phpactor", "language-server"]
+extensions = ["php", "phtml"]
+root-markers = ["composer.json"]

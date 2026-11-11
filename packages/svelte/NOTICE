@@ -1,0 +1,5 @@
+svelte: third-party parts
+
+- grammar svelte (grammars/svelte.wasm, built from source) and queries/svelte/: crates.io tree-sitter-svelte-ng 1.0.2, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

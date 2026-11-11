@@ -1,0 +1,5 @@
+diff: third-party parts
+
+- grammar diff (grammars/diff.wasm, built from source) and queries/diff/: crates.io tree-sitter-diff 0.1.0, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

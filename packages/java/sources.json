@@ -1,0 +1,8 @@
+{
+  "java": {
+    "crate": "tree-sitter-java",
+    "version": "0.23.5",
+    "sub": "",
+    "license": "MIT"
+  }
+}

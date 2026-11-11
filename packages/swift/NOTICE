@@ -1,0 +1,6 @@
+swift: third-party parts
+
+- grammar swift (grammars/swift.wasm, built from source) and queries/swift/: crates.io tree-sitter-swift 0.7.4, MIT
+  The WASM build adds ASCII towlower/towupper to scanner.c and turns its out-of-memory exit into a trap (tree-sitter's WASM libc lacks them); see scripts/build.py.
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

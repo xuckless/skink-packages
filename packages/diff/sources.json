@@ -1,0 +1,8 @@
+{
+  "diff": {
+    "crate": "tree-sitter-diff",
+    "version": "0.1.0",
+    "sub": "",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "nix": {
+    "crate": "tree-sitter-nix",
+    "version": "0.3.0",
+    "sub": "",
+    "license": "MIT"
+  }
+}

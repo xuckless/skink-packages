@@ -1,0 +1,6 @@
+lua: third-party parts
+
+- grammar lua (grammars/lua.wasm, built from source) and queries/lua/: crates.io tree-sitter-lua 0.5.0, MIT
+- tool lua-language-server: downloaded at install time from https://github.com/LuaLS/lua-language-server (MIT), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

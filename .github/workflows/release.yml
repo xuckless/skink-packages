@@ -1,0 +1,24 @@
+# On a tag: build every package and attach the archives to that release.
+# (This repo is not on GitHub yet; the workflow is here for when it is.)
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g tree-sitter-cli@0.27.2
+      - run: python3 scripts/gen.py && python3 scripts/build.py
+      - run: python3 scripts/index.py > dist/index.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --notes "Skink packages $GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber

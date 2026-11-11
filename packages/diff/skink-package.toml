@@ -1,0 +1,12 @@
+[package]
+name = "diff"
+version = "0.1.0"
+description = "Diffs and patches: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "diff"
+wasm = "grammars/diff.wasm"
+highlights = "queries/diff/highlights.scm"
+extensions = ["diff", "patch"]
+aliases = ["patch"]

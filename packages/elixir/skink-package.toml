@@ -1,0 +1,29 @@
+[package]
+name = "elixir"
+version = "0.1.0"
+description = "Elixir: grammar and elixir-ls (needs Elixir installed)"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "elixir"
+wasm = "grammars/elixir.wasm"
+highlights = "queries/elixir/highlights.scm"
+extensions = ["ex", "exs"]
+file-names = ["mix.lock"]
+aliases = ["ex"]
+
+[[lsp]]
+language = "elixir"
+command = ["elixir-ls"]
+extensions = ["ex", "exs"]
+root-markers = ["mix.exs"]
+
+[[tool]]
+name = "elixir-ls"
+bin = "language_server.sh"
+[tool.targets]
+"x86_64-linux" = { url = "https://github.com/elixir-lsp/elixir-ls/releases/download/v0.31.1/elixir-ls-v0.31.1.zip", sha256 = "bac08322ea3698157eb2373bb5b65e38c15df9dd41e1c06f142f874367fa472f" }
+"aarch64-linux" = { url = "https://github.com/elixir-lsp/elixir-ls/releases/download/v0.31.1/elixir-ls-v0.31.1.zip", sha256 = "bac08322ea3698157eb2373bb5b65e38c15df9dd41e1c06f142f874367fa472f" }
+"x86_64-macos" = { url = "https://github.com/elixir-lsp/elixir-ls/releases/download/v0.31.1/elixir-ls-v0.31.1.zip", sha256 = "bac08322ea3698157eb2373bb5b65e38c15df9dd41e1c06f142f874367fa472f" }
+"aarch64-macos" = { url = "https://github.com/elixir-lsp/elixir-ls/releases/download/v0.31.1/elixir-ls-v0.31.1.zip", sha256 = "bac08322ea3698157eb2373bb5b65e38c15df9dd41e1c06f142f874367fa472f" }
+"x86_64-windows" = { url = "https://github.com/elixir-lsp/elixir-ls/releases/download/v0.31.1/elixir-ls-v0.31.1.zip", sha256 = "bac08322ea3698157eb2373bb5b65e38c15df9dd41e1c06f142f874367fa472f", bin = "language_server.bat" }

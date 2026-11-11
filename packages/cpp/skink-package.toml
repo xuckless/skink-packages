@@ -1,0 +1,33 @@
+[package]
+name = "cpp"
+version = "0.1.0"
+description = "C and C++: grammars and clangd"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "c"
+wasm = "grammars/c.wasm"
+highlights = "queries/c/highlights.scm"
+extensions = ["c", "h"]
+
+[[grammar]]
+name = "cpp"
+wasm = "grammars/cpp.wasm"
+highlights = "queries/cpp/highlights.scm"
+extensions = ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"]
+aliases = ["c++"]
+
+[[lsp]]
+language = "cpp"
+command = ["clangd"]
+extensions = ["c", "h", "cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"]
+root-markers = ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt"]
+
+[[tool]]
+name = "clangd"
+bin = "clangd_23.1.0/bin/clangd"
+[tool.targets]
+"x86_64-linux" = { url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-linux-23.1.0.zip", sha256 = "e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd" }
+"x86_64-macos" = { url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-mac-23.1.0.zip", sha256 = "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253" }
+"aarch64-macos" = { url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-mac-23.1.0.zip", sha256 = "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253" }
+"x86_64-windows" = { url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-windows-23.1.0.zip", sha256 = "23412a240756a162e7b98a282f36aa2a23a88db5ce16a0cbc4fef7253768c810" }

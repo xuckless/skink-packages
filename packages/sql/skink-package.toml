@@ -1,0 +1,11 @@
+[package]
+name = "sql"
+version = "0.1.0"
+description = "SQL: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "sql"
+wasm = "grammars/sql.wasm"
+highlights = "queries/sql/highlights.scm"
+extensions = ["sql"]

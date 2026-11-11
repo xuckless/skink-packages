@@ -1,0 +1,28 @@
+// Palette: nordtheme/nord (MIT); colour values only.
+{
+  "name": "Nord",
+  "appearance": "dark",
+  "colors": {
+    "bg": "#2e3440",
+    "bg_dark": "#272c36",
+    "bg_hl": "#3b4252",
+    "bg_sel": "#434c5e",
+    "bg_popup": "#3b4252",
+    "fg": "#d8dee9",
+    "fg_dim": "#e5e9f0",
+    "comment": "#616e88",
+    "line_nr": "#4c566a",
+    "guide": "#3b4252",
+    "blue": "#81a1c1",
+    "cyan": "#88c0d0",
+    "green": "#a3be8c",
+    "orange": "#d08770",
+    "purple": "#b48ead",
+    "red": "#bf616a",
+    "yellow": "#ebcb8b",
+    "teal": "#8fbcbb",
+    "type": "#8fbcbb",
+    "operator": "#81a1c1",
+    "punct": "#eceff4"
+  }
+}

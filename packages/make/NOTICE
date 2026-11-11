@@ -1,0 +1,5 @@
+make: third-party parts
+
+- grammar make (grammars/make.wasm, built from source) and queries/make/: crates.io tree-sitter-make 1.1.1, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

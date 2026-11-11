@@ -1,0 +1,17 @@
+[package]
+name = "csharp"
+version = "0.1.0"
+description = "C#: grammar, and csharp-ls (dotnet tool install -g csharp-ls) when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "c_sharp"
+wasm = "grammars/c_sharp.wasm"
+highlights = "queries/c_sharp/highlights.scm"
+extensions = ["cs", "csx"]
+aliases = ["csharp", "cs"]
+
+[[lsp]]
+language = "csharp"
+command = ["csharp-ls"]
+extensions = ["cs", "csx"]

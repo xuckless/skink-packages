@@ -1,0 +1,8 @@
+{
+  "dart": {
+    "crate": "tree-sitter-dart",
+    "version": "0.3.0",
+    "sub": "",
+    "license": "MIT"
+  }
+}

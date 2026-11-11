@@ -1,0 +1,11 @@
+[package]
+name = "solarized"
+version = "0.1.0"
+description = "Solarized dark and light themes"
+license = "MIT OR Apache-2.0"
+
+[[theme]]
+path = "themes/solarized-dark.json"
+
+[[theme]]
+path = "themes/solarized-light.json"

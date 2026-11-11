@@ -1,0 +1,11 @@
+[package]
+name = "css"
+version = "0.1.0"
+description = "CSS: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "css"
+wasm = "grammars/css.wasm"
+highlights = "queries/css/highlights.scm"
+extensions = ["css"]

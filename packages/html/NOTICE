@@ -1,0 +1,5 @@
+html: third-party parts
+
+- grammar html (grammars/html.wasm, built from source) and queries/html/: crates.io tree-sitter-html 0.23.2, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

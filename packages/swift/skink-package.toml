@@ -1,0 +1,17 @@
+[package]
+name = "swift"
+version = "0.1.0"
+description = "Swift: grammar, and sourcekit-lsp (ships with Swift)"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "swift"
+wasm = "grammars/swift.wasm"
+highlights = "queries/swift/highlights.scm"
+extensions = ["swift"]
+
+[[lsp]]
+language = "swift"
+command = ["sourcekit-lsp"]
+extensions = ["swift"]
+root-markers = ["Package.swift"]

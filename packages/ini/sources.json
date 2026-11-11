@@ -1,0 +1,8 @@
+{
+  "ini": {
+    "crate": "tree-sitter-ini",
+    "version": "1.4.0",
+    "sub": "",
+    "license": "Apache-2.0"
+  }
+}

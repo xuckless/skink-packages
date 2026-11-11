@@ -1,0 +1,17 @@
+[package]
+name = "nix"
+version = "0.1.0"
+description = "Nix: grammar, and nil when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "nix"
+wasm = "grammars/nix.wasm"
+highlights = "queries/nix/highlights.scm"
+extensions = ["nix"]
+
+[[lsp]]
+language = "nix"
+command = ["nil"]
+extensions = ["nix"]
+root-markers = ["flake.nix"]

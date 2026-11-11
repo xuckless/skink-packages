@@ -1,0 +1,5 @@
+php: third-party parts
+
+- grammar php (grammars/php.wasm, built from source) and queries/php/: crates.io tree-sitter-php 0.25.1, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

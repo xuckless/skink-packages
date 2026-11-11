@@ -1,0 +1,14 @@
+{
+  "c": {
+    "crate": "tree-sitter-c",
+    "version": "0.24.2",
+    "sub": "",
+    "license": "MIT"
+  },
+  "cpp": {
+    "crate": "tree-sitter-cpp",
+    "version": "0.23.4",
+    "sub": "",
+    "license": "MIT"
+  }
+}

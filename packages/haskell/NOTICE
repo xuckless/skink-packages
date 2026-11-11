@@ -1,0 +1,5 @@
+haskell: third-party parts
+
+- grammar haskell (grammars/haskell.wasm, built from source) and queries/haskell/: crates.io tree-sitter-haskell 0.24.1, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

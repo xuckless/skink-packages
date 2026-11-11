@@ -1,0 +1,12 @@
+[package]
+name = "ini"
+version = "0.1.0"
+description = "INI and git config files: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "ini"
+wasm = "grammars/ini.wasm"
+highlights = "queries/ini/highlights.scm"
+extensions = ["ini", "cfg", "editorconfig"]
+file-names = [".editorconfig", ".gitconfig", ".npmrc", ".gitmodules"]

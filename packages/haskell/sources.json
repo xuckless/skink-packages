@@ -1,0 +1,8 @@
+{
+  "haskell": {
+    "crate": "tree-sitter-haskell",
+    "version": "0.24.1",
+    "sub": "",
+    "license": "MIT"
+  }
+}

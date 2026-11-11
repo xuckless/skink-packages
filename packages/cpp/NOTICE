@@ -1,0 +1,7 @@
+cpp: third-party parts
+
+- grammar c (grammars/c.wasm, built from source) and queries/c/: crates.io tree-sitter-c 0.24.2, MIT
+- grammar cpp (grammars/cpp.wasm, built from source) and queries/cpp/: crates.io tree-sitter-cpp 0.23.4, MIT
+- tool clangd: downloaded at install time from https://github.com/clangd/clangd (Apache-2.0 WITH LLVM-exception), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

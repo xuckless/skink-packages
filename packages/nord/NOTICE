@@ -1,0 +1,5 @@
+nord: third-party parts
+
+- themes/: colour values from nordtheme/nord (MIT)
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

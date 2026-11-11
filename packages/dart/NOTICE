@@ -1,0 +1,5 @@
+dart: third-party parts
+
+- grammar dart (grammars/dart.wasm, built from source) and queries/dart/: crates.io tree-sitter-dart 0.3.0, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

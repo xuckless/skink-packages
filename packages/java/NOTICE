@@ -1,0 +1,5 @@
+java: third-party parts
+
+- grammar java (grammars/java.wasm, built from source) and queries/java/: crates.io tree-sitter-java 0.23.5, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

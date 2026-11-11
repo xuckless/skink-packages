@@ -1,0 +1,6 @@
+elixir: third-party parts
+
+- grammar elixir (grammars/elixir.wasm, built from source) and queries/elixir/: crates.io tree-sitter-elixir 0.3.5, Apache-2.0
+- tool elixir-ls: downloaded at install time from https://github.com/elixir-lsp/elixir-ls (Apache-2.0), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

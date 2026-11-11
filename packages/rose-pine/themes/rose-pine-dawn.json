@@ -1,0 +1,28 @@
+// Palette: rose-pine/palette (MIT); colour values only.
+{
+  "name": "Rosé Pine Dawn",
+  "appearance": "light",
+  "colors": {
+    "bg": "#faf4ed",
+    "bg_dark": "#fffaf3",
+    "bg_hl": "#f4ede8",
+    "bg_sel": "#dfdad9",
+    "bg_popup": "#fffaf3",
+    "fg": "#575279",
+    "fg_dim": "#797593",
+    "comment": "#9893a5",
+    "line_nr": "#cecacd",
+    "guide": "#f2e9e1",
+    "blue": "#286983",
+    "cyan": "#56949f",
+    "green": "#286983",
+    "orange": "#d7827e",
+    "purple": "#907aa9",
+    "red": "#b4637a",
+    "yellow": "#ea9d34",
+    "teal": "#56949f",
+    "type": "#56949f",
+    "operator": "#797593",
+    "punct": "#797593"
+  }
+}

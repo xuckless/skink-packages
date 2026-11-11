@@ -1,0 +1,17 @@
+[package]
+name = "java"
+version = "0.1.0"
+description = "Java: grammar, and Eclipse JDT LS (jdtls) when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "java"
+wasm = "grammars/java.wasm"
+highlights = "queries/java/highlights.scm"
+extensions = ["java"]
+
+[[lsp]]
+language = "java"
+command = ["jdtls"]
+extensions = ["java"]
+root-markers = ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", ".project"]

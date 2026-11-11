@@ -1,0 +1,5 @@
+ruby: third-party parts
+
+- grammar ruby (grammars/ruby.wasm, built from source) and queries/ruby/: crates.io tree-sitter-ruby 0.23.1, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

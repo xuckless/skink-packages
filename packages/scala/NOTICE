@@ -1,0 +1,5 @@
+scala: third-party parts
+
+- grammar scala (grammars/scala.wasm, built from source) and queries/scala/: crates.io tree-sitter-scala 0.26.9, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

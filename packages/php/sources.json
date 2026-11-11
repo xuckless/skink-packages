@@ -1,0 +1,8 @@
+{
+  "php": {
+    "crate": "tree-sitter-php",
+    "version": "0.25.1",
+    "sub": "php",
+    "license": "MIT"
+  }
+}

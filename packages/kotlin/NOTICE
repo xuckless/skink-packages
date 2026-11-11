@@ -1,0 +1,5 @@
+kotlin: third-party parts
+
+- grammar kotlin (grammars/kotlin.wasm, built from source) and queries/kotlin/: https://github.com/fwcd/tree-sitter-kotlin @ d6af96d2e23e, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

@@ -1,0 +1,13 @@
+[package]
+name = "make"
+version = "0.1.0"
+description = "Makefiles: grammar"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "make"
+wasm = "grammars/make.wasm"
+highlights = "queries/make/highlights.scm"
+extensions = ["mk", "mak", "make"]
+file-names = ["Makefile", "makefile", "GNUmakefile"]
+aliases = ["makefile"]

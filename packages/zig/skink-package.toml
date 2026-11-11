@@ -1,0 +1,27 @@
+[package]
+name = "zig"
+version = "0.1.0"
+description = "Zig: grammar and the zls language server"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "zig"
+wasm = "grammars/zig.wasm"
+highlights = "queries/zig/highlights.scm"
+extensions = ["zig", "zon"]
+
+[[lsp]]
+language = "zig"
+command = ["zls"]
+extensions = ["zig", "zon"]
+root-markers = ["build.zig", "build.zig.zon"]
+
+[[tool]]
+name = "zls"
+bin = "zls"
+[tool.targets]
+"x86_64-linux" = { url = "https://github.com/zigtools/zls/releases/download/0.17.0/zls-x86_64-linux.tar.xz", sha256 = "dfa4514e1868803fdf2ae56832c88b9d400094d70ea6bb136b57bcc91af10258" }
+"aarch64-linux" = { url = "https://github.com/zigtools/zls/releases/download/0.17.0/zls-aarch64-linux.tar.xz", sha256 = "0d314f3cab30da770328e1b8c84ab89bb308e56dbc26a85ac82429ff02b44873" }
+"x86_64-macos" = { url = "https://github.com/zigtools/zls/releases/download/0.17.0/zls-x86_64-macos.tar.xz", sha256 = "0801481ebf0027620db6729968c069401c7b80f376d35f9f91f480d72c393523" }
+"aarch64-macos" = { url = "https://github.com/zigtools/zls/releases/download/0.17.0/zls-aarch64-macos.tar.xz", sha256 = "2e451358b4f7e2d4b1fccb65db177dbb321c5a98e95f67e09aa72d6ecfb39d20" }
+"x86_64-windows" = { url = "https://github.com/zigtools/zls/releases/download/0.17.0/zls-x86_64-windows.zip", sha256 = "b0e557b13032322f530a818ea4eb899a51a2e738808397a8cf3868fd56b73972" }

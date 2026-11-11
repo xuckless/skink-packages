@@ -1,0 +1,5 @@
+rose-pine: third-party parts
+
+- themes/: colour values from rose-pine/palette (MIT)
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.
