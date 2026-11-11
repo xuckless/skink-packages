@@ -1,5 +1,4 @@
 # On a tag: build every package and attach the archives to that release.
-# (This repo is not on GitHub yet; the workflow is here for when it is.)
 name: release
 on:
   push:

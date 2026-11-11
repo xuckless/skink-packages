@@ -3,9 +3,10 @@
 First-party packages for [Skink](https://github.com/xuckless/skink): the grammars that
 moved out of the default build in Skink 0.10, language kits, a font pack and theme packs.
 
-**Not published yet.** This repo is local; `registry/verified.json` in Skink already maps
-these names to `xuckless/skink-packages`, so `skink --install kotlin` works once the repo
-and a release exist. Until then install from a folder:
+Install one with `skink --install NAME` (for example `skink --install kotlin`), or every package a project
+needs with `skink --install .`. `skink --list` shows what is installed, `skink --uninstall NAME` removes it.
+
+To build from source instead:
 
 ```sh
 python3 scripts/gen.py && TREE_SITTER=/path/to/tree-sitter python3 scripts/build.py
