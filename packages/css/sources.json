@@ -4,5 +4,17 @@
     "version": "0.25.0",
     "sub": "",
     "license": "MIT"
+  },
+  "scss": {
+    "crate": "tree-sitter-scss",
+    "version": "1.0.0",
+    "sub": "",
+    "license": "MIT"
+  },
+  "less": {
+    "crate": "tree-sitter-less",
+    "version": "1.0.0",
+    "sub": "",
+    "license": "MIT"
   }
 }

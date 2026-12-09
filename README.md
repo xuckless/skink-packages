@@ -17,16 +17,17 @@ skink --install packages/kotlin
 
 | Name | What | Contains | Downloads at install |
 |---|---|---|---|
+| `astro` | Astro: grammar, and @astrojs/language-server (npm i -g @astrojs/language-server) when installed | grammar, lsp | - |
 | `cpp` | C and C++: grammars and clangd | grammar, lsp, tool | clangd |
 | `csharp` | C#: grammar, and csharp-ls (dotnet tool install -g csharp-ls) when installed | grammar, lsp | - |
-| `css` | CSS: grammar | grammar | - |
+| `css` | CSS, SCSS and Less: grammars, and vscode-css-language-server (npm i -g vscode-langservers-extracted) when installed | grammar, lsp | - |
 | `dart` | Dart: grammar (the Dart SDK's language server starts when installed) | grammar | - |
 | `diff` | Diffs and patches: grammar | grammar | - |
 | `dracula` | Dracula theme | theme | - |
 | `elixir` | Elixir: grammar and elixir-ls (needs Elixir installed) | grammar, lsp, tool | elixir-ls |
 | `font-pack` | JetBrainsMono, FiraCode and Hack Nerd Fonts (Mono variants) | font | - |
 | `haskell` | Haskell: grammar, and haskell-language-server when installed | grammar, lsp | - |
-| `html` | HTML: grammar (with <script> and <style>) | grammar | - |
+| `html` | HTML: grammar (with <script> and <style>), and vscode-html-language-server (npm i -g vscode-langservers-extracted) when installed | grammar, lsp | - |
 | `ini` | INI and git config files: grammar | grammar | - |
 | `java` | Java: grammar, and Eclipse JDT LS (jdtls) when installed | grammar, lsp | - |
 | `kotlin` | Kotlin: grammar, and kotlin-language-server when installed | grammar, lsp | - |
@@ -42,6 +43,7 @@ skink --install packages/kotlin
 | `sql` | SQL: grammar | grammar | - |
 | `svelte` | Svelte: grammar, and svelte-language-server when installed | grammar, lsp | - |
 | `swift` | Swift: grammar, and sourcekit-lsp (ships with Swift) | grammar, lsp | - |
+| `vue` | Vue: grammar, and @vue/language-server (npm i -g @vue/language-server) when installed | grammar, lsp | - |
 | `xml` | XML and SVG: grammar | grammar | - |
 | `zig` | Zig: grammar and the zls language server | grammar, lsp, tool | zls |
 
@@ -67,6 +69,6 @@ pins (GitHub's published digest for that release asset).
 
 The manifests, scripts and theme files here are MIT OR Apache-2.0. Grammars are built from
 MIT or Apache-2.0 sources only (tree-sitter-ini and tree-sitter-elixir are Apache-2.0, the rest
-MIT); their queries come from the same sources (no Helix queries: MPL-2.0 is not allowed). Theme
+MIT); their queries come from the same sources (plus a few marked lines of our own; no Helix queries: MPL-2.0 is not allowed). Theme
 files hold colour values from MIT palettes. Fonts and language servers are downloaded from
 their upstream releases at install time and are not stored here. See NOTICES.md.

@@ -1,0 +1,18 @@
+[package]
+name = "vue"
+version = "0.1.0"
+description = "Vue: grammar, and @vue/language-server (npm i -g @vue/language-server) when installed"
+license = "MIT OR Apache-2.0"
+
+[[grammar]]
+name = "vue"
+wasm = "grammars/vue.wasm"
+highlights = "queries/vue/highlights.scm"
+injections = "queries/vue/injections.scm"
+extensions = ["vue"]
+
+[[lsp]]
+language = "vue"
+command = ["vue-language-server", "--stdio"]
+extensions = ["vue"]
+root-markers = ["package.json"]

@@ -1,7 +1,7 @@
 [package]
 name = "html"
 version = "0.1.0"
-description = "HTML: grammar (with <script> and <style>)"
+description = "HTML: grammar (with <script> and <style>), and vscode-html-language-server (npm i -g vscode-langservers-extracted) when installed"
 license = "MIT OR Apache-2.0"
 
 [[grammar]]
@@ -10,3 +10,9 @@ wasm = "grammars/html.wasm"
 highlights = "queries/html/highlights.scm"
 injections = "queries/html/injections.scm"
 extensions = ["html", "htm", "xhtml"]
+
+[[lsp]]
+language = "html"
+command = ["vscode-html-language-server", "--stdio"]
+extensions = ["html", "htm", "xhtml"]
+root-markers = ["package.json"]

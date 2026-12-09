@@ -1,0 +1,5 @@
+astro: third-party parts
+
+- grammar astro (grammars/astro.wasm, built from source) and queries/astro/: https://github.com/virchau13/tree-sitter-astro @ 213f6e6973d9, MIT
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

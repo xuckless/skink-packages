@@ -1,5 +1,7 @@
 css: third-party parts
 
 - grammar css (grammars/css.wasm, built from source) and queries/css/: crates.io tree-sitter-css 0.25.0, MIT
+- grammar scss (grammars/scss.wasm, built from source) and queries/scss/: crates.io tree-sitter-scss 1.0.0, MIT
+- grammar less (grammars/less.wasm, built from source) and queries/less/: crates.io tree-sitter-less 1.0.0, MIT
 
 The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

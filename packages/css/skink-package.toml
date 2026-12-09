@@ -1,7 +1,7 @@
 [package]
 name = "css"
 version = "0.1.0"
-description = "CSS: grammar"
+description = "CSS, SCSS and Less: grammars, and vscode-css-language-server (npm i -g vscode-langservers-extracted) when installed"
 license = "MIT OR Apache-2.0"
 
 [[grammar]]
@@ -9,3 +9,33 @@ name = "css"
 wasm = "grammars/css.wasm"
 highlights = "queries/css/highlights.scm"
 extensions = ["css"]
+
+[[grammar]]
+name = "scss"
+wasm = "grammars/scss.wasm"
+highlights = "queries/scss/highlights.scm"
+extensions = ["scss"]
+
+[[grammar]]
+name = "less"
+wasm = "grammars/less.wasm"
+highlights = "queries/less/highlights.scm"
+extensions = ["less"]
+
+[[lsp]]
+language = "css"
+command = ["vscode-css-language-server", "--stdio"]
+extensions = ["css"]
+root-markers = ["package.json"]
+
+[[lsp]]
+language = "scss"
+command = ["vscode-css-language-server", "--stdio"]
+extensions = ["scss"]
+root-markers = ["package.json"]
+
+[[lsp]]
+language = "less"
+command = ["vscode-css-language-server", "--stdio"]
+extensions = ["less"]
+root-markers = ["package.json"]

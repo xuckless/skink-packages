@@ -105,12 +105,20 @@ PACKAGES = {
         "lsp": [("lua", ["lua-language-server"], ["lua"], [".luarc.json", ".luarc.jsonc", ".stylua.toml"])],
     },
     "css": {
-        "description": "CSS: grammar",
-        "grammars": [("css", crate("tree-sitter-css", "0.25.0"), ["queries/highlights.scm"], None, ["css"], [], [])],
+        "description": "CSS, SCSS and Less: grammars, and vscode-css-language-server (npm i -g vscode-langservers-extracted) when installed",
+        "grammars": [
+            ("css", crate("tree-sitter-css", "0.25.0"), ["queries/highlights.scm"], None, ["css"], [], []),
+            ("scss", crate("tree-sitter-scss", "1.0.0"), ["queries/highlights.scm"], None, ["scss"], [], []),
+            ("less", crate("tree-sitter-less", "1.0.0"), ["queries/highlights.scm"], None, ["less"], [], []),
+        ],
+        # One entry per language: the server parses by languageId, and Skink
+        # sends a language's id for every extension it lists.
+        "lsp": [(lang, ["vscode-css-language-server", "--stdio"], [lang], ["package.json"]) for lang in ["css", "scss", "less"]],
     },
     "html": {
-        "description": "HTML: grammar (with <script> and <style>)",
+        "description": "HTML: grammar (with <script> and <style>), and vscode-html-language-server (npm i -g vscode-langservers-extracted) when installed",
         "grammars": [("html", crate("tree-sitter-html", "0.23.2"), ["queries/highlights.scm"], "queries/injections.scm", ["html", "htm", "xhtml"], [], [])],
+        "lsp": [("html", ["vscode-html-language-server", "--stdio"], ["html", "htm", "xhtml"], ["package.json"])],
     },
     "make": {
         "description": "Makefiles: grammar",
@@ -195,6 +203,22 @@ PACKAGES = {
         "grammars": [("svelte", crate("tree-sitter-svelte-ng", "1.0.2"), ["queries/highlights.scm"], "queries/injections.scm", ["svelte"], [], [])],
         "lsp": [("svelte", ["svelteserver", "--stdio"], ["svelte"], ["svelte.config.js", "package.json"])],
     },
+    "vue": {
+        "description": "Vue: grammar, and @vue/language-server (npm i -g @vue/language-server) when installed",
+        # The upstream vue queries inherit html_tags (concatenated here). Its
+        # html_tags injections are left out: they lean on Neovim-only
+        # predicates (#lua-match?, #offset!) that would inject JavaScript
+        # into every attribute; ADDITIONS covers plain <script> and <style>.
+        "grammars": [("vue", git("https://github.com/tree-sitter-grammars/tree-sitter-vue", "ce8011a414fdf8091f4e4071752efc376f4afb08"),
+                      ["queries/html_tags/highlights.scm", "queries/vue/highlights.scm"], ["queries/vue/injections.scm"], ["vue"], [], [])],
+        "lsp": [("vue", ["vue-language-server", "--stdio"], ["vue"], ["package.json"])],
+    },
+    "astro": {
+        "description": "Astro: grammar, and @astrojs/language-server (npm i -g @astrojs/language-server) when installed",
+        "grammars": [("astro", git("https://github.com/virchau13/tree-sitter-astro", "213f6e6973d9b456c6e50e86f19f66877e7ef0ee"),
+                      ["queries/highlights.scm"], "queries/injections.scm", ["astro"], [], [])],
+        "lsp": [("astro", ["astro-ls", "--stdio"], ["astro"], ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"])],
+    },
     "sql": {
         "description": "SQL: grammar",
         "grammars": [("sql", crate("tree-sitter-sequel", "0.3.11"), ["queries/highlights.scm"], None, ["sql"], [], [])],
@@ -219,6 +243,16 @@ PACKAGES = {
 }
 
 VERSION = "0.1.0"
+
+# Query lines of our own (MIT OR Apache-2.0), appended to a grammar's copied
+# query: (grammar, query file) -> text.
+ADDITIONS = {
+    ("vue", "injections.scm"): """
+; Skink addition: <script> and <style> without lang (html_tags in upstream).
+((script_element (raw_text) @injection.content) (#set! injection.language "javascript"))
+((style_element (raw_text) @injection.content) (#set! injection.language "css"))
+""",
+}
 
 
 def theme(name, appearance, c, source):
@@ -302,24 +336,29 @@ def gen(name):
         sdir = source_dir(src)
         qdir = out / "queries" / g
         qdir.mkdir(parents=True, exist_ok=True)
-        parts = []
-        for h in highs:
-            base = sdir
-            if h.startswith("@"):
-                # Another grammar of this package: @c:queries/highlights.scm
-                other, h = h[1:].split(":", 1)
-                other_src = next(s for (n, s, *_rest) in spec["grammars"] if n == other)
-                base = source_dir(other_src)
-            parts.append((base / h).read_text())
-        (qdir / "highlights.scm").write_text("\n".join(parts))
-        if inj:
-            shutil.copy(sdir / inj, qdir / "injections.scm")
+        def concat(files):
+            parts = []
+            for h in [files] if isinstance(files, str) else files:
+                base = sdir
+                if h.startswith("@"):
+                    # Another grammar of this package: @c:queries/highlights.scm
+                    other, h = h[1:].split(":", 1)
+                    other_src = next(s for (n, s, *_rest) in spec["grammars"] if n == other)
+                    base = source_dir(other_src)
+                parts.append((base / h).read_text())
+            return "\n".join(parts)
+
+        for (query, sources) in [("highlights.scm", highs), ("injections.scm", inj)]:
+            if sources:
+                (qdir / query).write_text(concat(sources) + ADDITIONS.get((g, query), ""))
         where = src.get("crate") and f"crates.io {src['crate']} {src['version']}" or f"{src['git']} @ {src['rev'][:12]}"
         notice.append(f"- grammar {g} (grammars/{g}.wasm, built from source) and queries/{g}/: {where}, {src['license']}")
         third = out / "third_party"
         third.mkdir(exist_ok=True)
         for lic in sorted(sdir.glob("LICENSE*")) + sorted(sdir.glob("COPYING*")):
             shutil.copy(lic, third / f"{g}-{lic.name}")
+        if any(k[0] == g for k in ADDITIONS):
+            notice.append(f"  queries/{g}/ ends with a few lines of Skink's own (marked; MIT OR Apache-2.0).")
         if g == "swift":
             notice.append("  The WASM build adds ASCII towlower/towupper to scanner.c and turns its out-of-memory exit into a trap (tree-sitter's WASM libc lacks them); see scripts/build.py.")
         licenses.add(src["license"])

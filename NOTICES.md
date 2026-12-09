@@ -10,6 +10,8 @@ Every package's NOTICE lists its parts. Summary:
 | grammar + queries `lua` (lua) | crates.io `tree-sitter-lua` 0.5.0 | MIT |
 | tool `lua-language-server` (lua), downloaded | https://github.com/LuaLS/lua-language-server | MIT |
 | grammar + queries `css` (css) | crates.io `tree-sitter-css` 0.25.0 | MIT |
+| grammar + queries `scss` (css) | crates.io `tree-sitter-scss` 1.0.0 | MIT |
+| grammar + queries `less` (css) | crates.io `tree-sitter-less` 1.0.0 | MIT |
 | grammar + queries `html` (html) | crates.io `tree-sitter-html` 0.23.2 | MIT |
 | grammar + queries `make` (make) | crates.io `tree-sitter-make` 1.1.1 | MIT |
 | grammar + queries `ini` (ini) | crates.io `tree-sitter-ini` 1.4.0 | Apache-2.0 |
@@ -30,6 +32,8 @@ Every package's NOTICE lists its parts. Summary:
 | grammar + queries `scala` (scala) | crates.io `tree-sitter-scala` 0.26.9 | MIT |
 | grammar + queries `nix` (nix) | crates.io `tree-sitter-nix` 0.3.0 | MIT |
 | grammar + queries `svelte` (svelte) | crates.io `tree-sitter-svelte-ng` 1.0.2 | MIT |
+| grammar + queries `vue` (vue) | https://github.com/tree-sitter-grammars/tree-sitter-vue @ `ce8011a414fd` | MIT |
+| grammar + queries `astro` (astro) | https://github.com/virchau13/tree-sitter-astro @ `213f6e6973d9` | MIT |
 | grammar + queries `sql` (sql) | crates.io `tree-sitter-sequel` 0.3.11 | MIT |
 | font JetBrainsMono Nerd Font Mono (font-pack), downloaded | Nerd Fonts v3.5.1 | OFL-1.1 |
 | font FiraCode Nerd Font Mono (font-pack), downloaded | Nerd Fonts v3.5.1 | OFL-1.1 |
@@ -38,5 +42,7 @@ Every package's NOTICE lists its parts. Summary:
 | theme colours (nord) | nordtheme/nord | MIT |
 | theme colours (dracula) | dracula/dracula-theme | MIT |
 | theme colours (solarized) | Ethan Schoonover's Solarized | MIT |
+
+The Vue injection query ends with two lines of Skink's own (plain `<script>` and `<style>`), MIT OR Apache-2.0.
 
 The Swift grammar's WASM build adds ASCII `towlower`/`towupper` and turns an out-of-memory `exit` into a trap (scripts/build.py); the grammar is otherwise unchanged.

@@ -1,0 +1,6 @@
+vue: third-party parts
+
+- grammar vue (grammars/vue.wasm, built from source) and queries/vue/: https://github.com/tree-sitter-grammars/tree-sitter-vue @ ce8011a414fd, MIT
+  queries/vue/ ends with a few lines of Skink's own (marked; MIT OR Apache-2.0).
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.
