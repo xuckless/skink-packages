@@ -1,6 +1,6 @@
 [package]
 name = "vue"
-version = "0.2.0"
+version = "0.2.1"
 description = "Vue: grammar, @vue/language-server and typescript-language-server for types (npm i -g @vue/language-server typescript-language-server typescript) when installed"
 license = "MIT OR Apache-2.0"
 
