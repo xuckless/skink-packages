@@ -16,3 +16,7 @@ language = "vue"
 command = ["vue-language-server", "--stdio"]
 extensions = ["vue"]
 root-markers = ["package.json"]
+
+# The server needs a TypeScript to load: the project's own.
+[lsp.init]
+typescript = { tsdk = "${root}/node_modules/typescript/lib" }
