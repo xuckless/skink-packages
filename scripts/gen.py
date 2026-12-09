@@ -96,9 +96,13 @@ BIOME = {
 
 NERD = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/"
 
-def beside(name, cmd, exts):
+def beside(name, cmd, exts, init=None):
     """An [[lsp]] that runs next to each language's own server (no root markers)."""
-    return (name, cmd, exts, [], True)
+    return (name, cmd, exts, [], True, init or {})
+
+# Vue and Astro servers refuse to start without a TypeScript to load: the
+# project's own (Skink replaces ${root}).
+TSDK = {"typescript": {"tsdk": "${root}/node_modules/typescript/lib"}}
 
 
 # ---- packages ----------------------------------------------------------------
@@ -223,20 +227,30 @@ PACKAGES = {
         "lsp": [("svelte", ["svelteserver", "--stdio"], ["svelte"], ["svelte.config.js", "package.json"])],
     },
     "vue": {
-        "description": "Vue: grammar, and @vue/language-server (npm i -g @vue/language-server) when installed",
+        "description": "Vue: grammar, @vue/language-server and typescript-language-server for types (npm i -g @vue/language-server typescript-language-server typescript) when installed",
         # The upstream vue queries inherit html_tags (concatenated here). Its
         # html_tags injections are left out: they lean on Neovim-only
         # predicates (#lua-match?, #offset!) that would inject JavaScript
         # into every attribute; ADDITIONS covers plain <script> and <style>.
         "grammars": [("vue", git("https://github.com/tree-sitter-grammars/tree-sitter-vue", "ce8011a414fdf8091f4e4071752efc376f4afb08"),
                       ["queries/html_tags/highlights.scm", "queries/vue/highlights.scm"], ["queries/vue/injections.scm"], ["vue"], [], [])],
-        "lsp": [("vue", ["vue-language-server", "--stdio"], ["vue"], ["package.json"])],
+        "lsp": [("vue", ["vue-language-server", "--stdio"], ["vue"], ["package.json"], False, TSDK),
+                # Type checking: Vue's server leaves it to TypeScript with the
+                # Vue plugin, which Skink (1.3.0+) runs beside it and connects
+                # to it (tsserver requests). ${package:...} is the npm package
+                # folder of a command, where the plugin is installed.
+                beside("vue-typescript", ["typescript-language-server", "--stdio"], ["vue"],
+                       {"plugins": [{"name": "@vue/typescript-plugin",
+                                     "location": "${package:vue-language-server}",
+                                     "languages": ["vue"]}]})],
+        "version": "0.2.1",
     },
     "astro": {
         "description": "Astro: grammar, and @astrojs/language-server (npm i -g @astrojs/language-server) when installed",
         "grammars": [("astro", git("https://github.com/virchau13/tree-sitter-astro", "213f6e6973d9b456c6e50e86f19f66877e7ef0ee"),
                       ["queries/highlights.scm"], "queries/injections.scm", ["astro"], [], [])],
-        "lsp": [("astro", ["astro-ls", "--stdio"], ["astro"], ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"])],
+        "lsp": [("astro", ["astro-ls", "--stdio"], ["astro"], ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"], False, TSDK)],
+        "version": "0.2.1",
     },
     # Servers beside the language's own (beside = true): one process per
     # root, joined to every language that owns one of the extensions.
@@ -345,6 +359,16 @@ def q(s):
     return json.dumps(s, ensure_ascii=False)
 
 
+def tv(v):
+    """A TOML value: inline tables, arrays, strings and booleans."""
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {tv(x)}" for k, x in v.items()) + " }"
+    if isinstance(v, list):
+        return "[" + ", ".join(tv(x) for x in v) + "]"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return q(v)
+
 def arr(xs):
     return "[" + ", ".join(q(x) for x in xs) + "]"
 
@@ -363,7 +387,7 @@ def gen(name):
     toml = [
         "[package]",
         f"name = {q(name)}",
-        f"version = {q(VERSION)}",
+        f"version = {q(spec.get('version', VERSION))}",
         f"description = {q(spec['description'])}",
         'license = "MIT OR Apache-2.0"',
         "",
@@ -416,12 +440,17 @@ def gen(name):
         (out / "grammars").mkdir(exist_ok=True)
     if spec.get("grammars"):
         (out / "sources.json").write_text(json.dumps({g: s for (g, s, *_r) in spec["grammars"]}, indent=2) + "\n")
-    for (lang, cmd, exts, roots, *role) in spec.get("lsp", []):
+    for (lang, cmd, exts, roots, *rest) in spec.get("lsp", []):
+        is_beside = bool(rest and rest[0])
+        init = rest[1] if len(rest) > 1 else {}
         toml += ["[[lsp]]", f"language = {q(lang)}", f"command = {arr(cmd)}", f"extensions = {arr(exts)}"]
-        if role == [True]:
+        if is_beside:
             toml.append("beside = true")
         if roots:
             toml.append(f"root-markers = {arr(roots)}")
+        if init:
+            toml.append("[lsp.init]")
+            toml += [f"{k} = {tv(v)}" for k, v in init.items()]
         toml.append("")
     for t in spec.get("tools", []):
         notice.append(f"- tool {t['name']}: downloaded at install time from {t['home']} ({t['license']}), not stored here")

@@ -16,18 +16,13 @@ language = "vue"
 command = ["vue-language-server", "--stdio"]
 extensions = ["vue"]
 root-markers = ["package.json"]
-
-# The server needs a TypeScript to load: the project's own.
 [lsp.init]
 typescript = { tsdk = "${root}/node_modules/typescript/lib" }
 
-# Type checking: Vue's server leaves it to TypeScript with the Vue plugin,
-# which Skink runs beside it and connects the two (tsserver requests).
 [[lsp]]
 language = "vue-typescript"
 command = ["typescript-language-server", "--stdio"]
 extensions = ["vue"]
 beside = true
-
 [lsp.init]
 plugins = [{ name = "@vue/typescript-plugin", location = "${package:vue-language-server}", languages = ["vue"] }]

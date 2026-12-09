@@ -16,7 +16,5 @@ language = "astro"
 command = ["astro-ls", "--stdio"]
 extensions = ["astro"]
 root-markers = ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"]
-
-# The server needs a TypeScript to load: the project's own.
 [lsp.init]
 typescript = { tsdk = "${root}/node_modules/typescript/lib" }
