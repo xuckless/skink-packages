@@ -1,0 +1,21 @@
+[package]
+name = "biome"
+version = "0.1.0"
+description = "Biome: formatter and linter for JavaScript, TypeScript, JSON and CSS"
+license = "MIT OR Apache-2.0"
+
+[[lsp]]
+language = "biome"
+command = ["biome", "lsp-proxy"]
+extensions = ["js", "jsx", "ts", "tsx", "json", "jsonc", "css"]
+root-markers = ["biome.json", "biome.jsonc"]
+
+[[tool]]
+name = "biome"
+bin = "biome"
+[tool.targets]
+"x86_64-linux" = { url = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-linux-x64-musl", sha256 = "560c8abd9d0d3de7f38ec43dc22e34fce94201ff8fc8bde4ba62d6d599afee1c" }
+"aarch64-linux" = { url = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-linux-arm64-musl", sha256 = "a68bcddffa701c1ef6f2fb745aff09b4c9a6dfd2147aff22ed0e702c8bf1fedf" }
+"x86_64-macos" = { url = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-darwin-x64", sha256 = "9c30ff311ce77153e89357f8149fcdaf8241290269f727250a08a334e94d4fdc" }
+"aarch64-macos" = { url = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-darwin-arm64", sha256 = "2021b7210f3c6325b815ad53b2dbc6a51cad3938780968b938e992039abe24a4" }
+"x86_64-windows" = { url = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-win32-x64.exe", sha256 = "446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff" }

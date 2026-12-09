@@ -35,6 +35,7 @@ Every package's NOTICE lists its parts. Summary:
 | grammar + queries `vue` (vue) | https://github.com/tree-sitter-grammars/tree-sitter-vue @ `ce8011a414fd` | MIT |
 | grammar + queries `astro` (astro) | https://github.com/virchau13/tree-sitter-astro @ `213f6e6973d9` | MIT |
 | grammar + queries `sql` (sql) | crates.io `tree-sitter-sequel` 0.3.11 | MIT |
+| tool `biome` (biome), downloaded | https://github.com/biomejs/biome | MIT OR Apache-2.0 |
 | font JetBrainsMono Nerd Font Mono (font-pack), downloaded | Nerd Fonts v3.5.1 | OFL-1.1 |
 | font FiraCode Nerd Font Mono (font-pack), downloaded | Nerd Fonts v3.5.1 | OFL-1.1 |
 | font Hack Nerd Font Mono (font-pack), downloaded | Nerd Fonts v3.5.1 | MIT (Hack) + Bitstream Vera License |

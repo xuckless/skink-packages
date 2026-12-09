@@ -1,0 +1,5 @@
+biome: third-party parts
+
+- tool biome: downloaded at install time from https://github.com/biomejs/biome (MIT OR Apache-2.0), not stored here
+
+The package itself (manifest, scripts, theme files) is MIT OR Apache-2.0.

@@ -80,6 +80,20 @@ ELIXIR_LS = {
     "bin_windows": "language_server.bat",
 }
 
+BIOME_URL = "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.6.10/biome-"
+BIOME = {
+    # Bare executables, not archives (Skink moves a non-archive in as `bin`).
+    # Linux uses the static musl builds: no glibc version to match.
+    "name": "biome", "bin": "biome", "license": "MIT OR Apache-2.0", "home": "https://github.com/biomejs/biome",
+    "targets": {
+        "x86_64-linux": (BIOME_URL + "linux-x64-musl", "560c8abd9d0d3de7f38ec43dc22e34fce94201ff8fc8bde4ba62d6d599afee1c"),
+        "aarch64-linux": (BIOME_URL + "linux-arm64-musl", "a68bcddffa701c1ef6f2fb745aff09b4c9a6dfd2147aff22ed0e702c8bf1fedf"),
+        "x86_64-macos": (BIOME_URL + "darwin-x64", "9c30ff311ce77153e89357f8149fcdaf8241290269f727250a08a334e94d4fdc"),
+        "aarch64-macos": (BIOME_URL + "darwin-arm64", "2021b7210f3c6325b815ad53b2dbc6a51cad3938780968b938e992039abe24a4"),
+        "x86_64-windows": (BIOME_URL + "win32-x64.exe", "446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff"),
+    },
+}
+
 NERD = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/"
 
 # ---- packages ----------------------------------------------------------------
@@ -218,6 +232,25 @@ PACKAGES = {
         "grammars": [("astro", git("https://github.com/virchau13/tree-sitter-astro", "213f6e6973d9b456c6e50e86f19f66877e7ef0ee"),
                       ["queries/highlights.scm"], "queries/injections.scm", ["astro"], [], [])],
         "lsp": [("astro", ["astro-ls", "--stdio"], ["astro"], ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"])],
+    },
+    # Second servers for files another language already serves. Skink's
+    # [[lsp]] cannot stack yet: an entry for an existing language replaces
+    # its server, and a new language only gets extensions nobody else has.
+    "tailwind": {
+        "description": "Tailwind CSS: tailwindcss-language-server (npm i -g @tailwindcss/language-server) when installed",
+        "lsp": [("tailwind", ["tailwindcss-language-server", "--stdio"],
+                 ["html", "htm", "css", "scss", "less", "js", "jsx", "ts", "tsx", "vue", "svelte", "astro"],
+                 ["tailwind.config.js", "tailwind.config.ts", "tailwind.config.cjs", "tailwind.config.mjs", "package.json"])],
+    },
+    "emmet": {
+        "description": "Emmet abbreviations: emmet-language-server (npm i -g @olrtg/emmet-language-server) when installed",
+        "lsp": [("emmet", ["emmet-language-server", "--stdio"],
+                 ["html", "htm", "css", "scss", "less", "jsx", "tsx", "vue", "svelte", "astro"], [])],
+    },
+    "biome": {
+        "description": "Biome: formatter and linter for JavaScript, TypeScript, JSON and CSS",
+        "tools": [BIOME],
+        "lsp": [("biome", ["biome", "lsp-proxy"], ["js", "jsx", "ts", "tsx", "json", "jsonc", "css"], ["biome.json", "biome.jsonc"])],
     },
     "sql": {
         "description": "SQL: grammar",

@@ -18,6 +18,7 @@ skink --install packages/kotlin
 | Name | What | Contains | Downloads at install |
 |---|---|---|---|
 | `astro` | Astro: grammar, and @astrojs/language-server (npm i -g @astrojs/language-server) when installed | grammar, lsp | - |
+| `biome` | Biome: formatter and linter for JavaScript, TypeScript, JSON and CSS | lsp, tool | biome |
 | `cpp` | C and C++: grammars and clangd | grammar, lsp, tool | clangd |
 | `csharp` | C#: grammar, and csharp-ls (dotnet tool install -g csharp-ls) when installed | grammar, lsp | - |
 | `css` | CSS, SCSS and Less: grammars, and vscode-css-language-server (npm i -g vscode-langservers-extracted) when installed | grammar, lsp | - |
@@ -25,6 +26,7 @@ skink --install packages/kotlin
 | `diff` | Diffs and patches: grammar | grammar | - |
 | `dracula` | Dracula theme | theme | - |
 | `elixir` | Elixir: grammar and elixir-ls (needs Elixir installed) | grammar, lsp, tool | elixir-ls |
+| `emmet` | Emmet abbreviations: emmet-language-server (npm i -g @olrtg/emmet-language-server) when installed | lsp | - |
 | `font-pack` | JetBrainsMono, FiraCode and Hack Nerd Fonts (Mono variants) | font | - |
 | `haskell` | Haskell: grammar, and haskell-language-server when installed | grammar, lsp | - |
 | `html` | HTML: grammar (with <script> and <style>), and vscode-html-language-server (npm i -g vscode-langservers-extracted) when installed | grammar, lsp | - |
@@ -43,6 +45,7 @@ skink --install packages/kotlin
 | `sql` | SQL: grammar | grammar | - |
 | `svelte` | Svelte: grammar, and svelte-language-server when installed | grammar, lsp | - |
 | `swift` | Swift: grammar, and sourcekit-lsp (ships with Swift) | grammar, lsp | - |
+| `tailwind` | Tailwind CSS: tailwindcss-language-server (npm i -g @tailwindcss/language-server) when installed | lsp | - |
 | `vue` | Vue: grammar, and @vue/language-server (npm i -g @vue/language-server) when installed | grammar, lsp | - |
 | `xml` | XML and SVG: grammar | grammar | - |
 | `zig` | Zig: grammar and the zls language server | grammar, lsp, tool | zls |
