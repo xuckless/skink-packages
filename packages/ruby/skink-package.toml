@@ -1,6 +1,6 @@
 [package]
 name = "ruby"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ruby: grammar, and ruby-lsp when installed"
 license = "MIT OR Apache-2.0"
 

@@ -1,6 +1,6 @@
 [package]
 name = "csharp"
-version = "0.1.0"
+version = "0.2.0"
 description = "C#: grammar, and csharp-ls (dotnet tool install -g csharp-ls) when installed"
 license = "MIT OR Apache-2.0"
 

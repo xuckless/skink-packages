@@ -1,14 +1,14 @@
 [package]
 name = "biome"
-version = "0.1.0"
+version = "0.2.0"
 description = "Biome: formatter and linter for JavaScript, TypeScript, JSON and CSS"
 license = "MIT OR Apache-2.0"
 
 [[lsp]]
 language = "biome"
 command = ["biome", "lsp-proxy"]
-extensions = ["js", "jsx", "ts", "tsx", "json", "jsonc", "css"]
-root-markers = ["biome.json", "biome.jsonc"]
+extensions = ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts", "json", "jsonc", "css"]
+beside = true
 
 [[tool]]
 name = "biome"

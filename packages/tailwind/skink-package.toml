@@ -1,11 +1,11 @@
 [package]
 name = "tailwind"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tailwind CSS: tailwindcss-language-server (npm i -g @tailwindcss/language-server) when installed"
 license = "MIT OR Apache-2.0"
 
 [[lsp]]
 language = "tailwind"
 command = ["tailwindcss-language-server", "--stdio"]
-extensions = ["html", "htm", "css", "scss", "less", "js", "jsx", "ts", "tsx", "vue", "svelte", "astro"]
-root-markers = ["tailwind.config.js", "tailwind.config.ts", "tailwind.config.cjs", "tailwind.config.mjs", "package.json"]
+extensions = ["html", "htm", "css", "scss", "less", "js", "jsx", "ts", "tsx", "vue", "svelte", "astro", "mdx"]
+beside = true

@@ -96,6 +96,11 @@ BIOME = {
 
 NERD = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/"
 
+def beside(name, cmd, exts):
+    """An [[lsp]] that runs next to each language's own server (no root markers)."""
+    return (name, cmd, exts, [], True)
+
+
 # ---- packages ----------------------------------------------------------------
 # grammars: (name, source, highlights files (concatenated), injections or None,
 #            extensions, file names, aliases)
@@ -233,24 +238,22 @@ PACKAGES = {
                       ["queries/highlights.scm"], "queries/injections.scm", ["astro"], [], [])],
         "lsp": [("astro", ["astro-ls", "--stdio"], ["astro"], ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"])],
     },
-    # Second servers for files another language already serves. Skink's
-    # [[lsp]] cannot stack yet: an entry for an existing language replaces
-    # its server, and a new language only gets extensions nobody else has.
+    # Servers beside the language's own (beside = true): one process per
+    # root, joined to every language that owns one of the extensions.
     "tailwind": {
         "description": "Tailwind CSS: tailwindcss-language-server (npm i -g @tailwindcss/language-server) when installed",
-        "lsp": [("tailwind", ["tailwindcss-language-server", "--stdio"],
-                 ["html", "htm", "css", "scss", "less", "js", "jsx", "ts", "tsx", "vue", "svelte", "astro"],
-                 ["tailwind.config.js", "tailwind.config.ts", "tailwind.config.cjs", "tailwind.config.mjs", "package.json"])],
+        "lsp": [beside("tailwind", ["tailwindcss-language-server", "--stdio"],
+                       ["html", "htm", "css", "scss", "less", "js", "jsx", "ts", "tsx", "vue", "svelte", "astro", "mdx"])],
     },
     "emmet": {
         "description": "Emmet abbreviations: emmet-language-server (npm i -g @olrtg/emmet-language-server) when installed",
-        "lsp": [("emmet", ["emmet-language-server", "--stdio"],
-                 ["html", "htm", "css", "scss", "less", "jsx", "tsx", "vue", "svelte", "astro"], [])],
+        "lsp": [beside("emmet", ["emmet-language-server", "--stdio"],
+                       ["html", "htm", "css", "scss", "less", "jsx", "tsx", "vue", "svelte", "astro"])],
     },
     "biome": {
         "description": "Biome: formatter and linter for JavaScript, TypeScript, JSON and CSS",
         "tools": [BIOME],
-        "lsp": [("biome", ["biome", "lsp-proxy"], ["js", "jsx", "ts", "tsx", "json", "jsonc", "css"], ["biome.json", "biome.jsonc"])],
+        "lsp": [beside("biome", ["biome", "lsp-proxy"], ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts", "json", "jsonc", "css"])],
     },
     "sql": {
         "description": "SQL: grammar",
@@ -275,7 +278,7 @@ PACKAGES = {
     "solarized": {"description": "Solarized dark and light themes", "themes": "solarized"},
 }
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # Query lines of our own (MIT OR Apache-2.0), appended to a grammar's copied
 # query: (grammar, query file) -> text.
@@ -413,8 +416,10 @@ def gen(name):
         (out / "grammars").mkdir(exist_ok=True)
     if spec.get("grammars"):
         (out / "sources.json").write_text(json.dumps({g: s for (g, s, *_r) in spec["grammars"]}, indent=2) + "\n")
-    for (lang, cmd, exts, roots) in spec.get("lsp", []):
+    for (lang, cmd, exts, roots, *role) in spec.get("lsp", []):
         toml += ["[[lsp]]", f"language = {q(lang)}", f"command = {arr(cmd)}", f"extensions = {arr(exts)}"]
+        if role == [True]:
+            toml.append("beside = true")
         if roots:
             toml.append(f"root-markers = {arr(roots)}")
         toml.append("")

@@ -1,6 +1,6 @@
 [package]
 name = "scala"
-version = "0.1.0"
+version = "0.2.0"
 description = "Scala: grammar, and Metals when installed"
 license = "MIT OR Apache-2.0"
 

@@ -1,6 +1,6 @@
 [package]
 name = "font-pack"
-version = "0.1.0"
+version = "0.2.0"
 description = "JetBrainsMono, FiraCode and Hack Nerd Fonts (Mono variants)"
 license = "MIT OR Apache-2.0"
 

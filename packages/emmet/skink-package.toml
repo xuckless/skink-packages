@@ -1,6 +1,6 @@
 [package]
 name = "emmet"
-version = "0.1.0"
+version = "0.2.0"
 description = "Emmet abbreviations: emmet-language-server (npm i -g @olrtg/emmet-language-server) when installed"
 license = "MIT OR Apache-2.0"
 
@@ -8,3 +8,4 @@ license = "MIT OR Apache-2.0"
 language = "emmet"
 command = ["emmet-language-server", "--stdio"]
 extensions = ["html", "htm", "css", "scss", "less", "jsx", "tsx", "vue", "svelte", "astro"]
+beside = true
