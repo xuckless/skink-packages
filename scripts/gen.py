@@ -173,9 +173,10 @@ PACKAGES = {
     "cpp": {
         "description": "C and C++: grammars and clangd",
         "grammars": [
-            ("c", crate("tree-sitter-c", "0.24.2"), ["queries/highlights.scm"], None, ["c", "h"], [], []),
-            # The C++ query adds to the C one, as in Skink.
-            ("cpp", crate("tree-sitter-cpp", "0.23.4"), ["@c:queries/highlights.scm", "queries/highlights.scm"], None, ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp"], [], ["c++"]),
+            ("c", crate("tree-sitter-c", "0.24.2"), ["queries/highlights.scm"], None, ["c"], [], []),
+            # The C++ query adds to the C one, as in Skink. Headers (.h) parse
+            # as C++, as clangd reads them.
+            ("cpp", crate("tree-sitter-cpp", "0.23.4"), ["@c:queries/highlights.scm", "queries/highlights.scm"], None, ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp", "h"], [], ["c++"]),
         ],
         "tools": [CLANGD],
         # No CMakeLists.txt: every CMake subdirectory has one, and each

@@ -1,6 +1,6 @@
 [package]
 name = "cpp"
-version = "0.2.0"
+version = "0.2.1"
 description = "C and C++: grammars and clangd"
 license = "MIT OR Apache-2.0"
 
@@ -8,20 +8,20 @@ license = "MIT OR Apache-2.0"
 name = "c"
 wasm = "grammars/c.wasm"
 highlights = "queries/c/highlights.scm"
-extensions = ["c", "h"]
+extensions = ["c"]
 
 [[grammar]]
 name = "cpp"
 wasm = "grammars/cpp.wasm"
 highlights = "queries/cpp/highlights.scm"
-extensions = ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"]
+extensions = ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp", "h"]
 aliases = ["c++"]
 
 [[lsp]]
 language = "cpp"
 command = ["clangd"]
-extensions = ["c", "h", "cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"]
-root-markers = ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt"]
+extensions = ["c", "h", "cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp"]
+root-markers = ["compile_commands.json", "compile_flags.txt", ".clangd"]
 
 [[tool]]
 name = "clangd"
