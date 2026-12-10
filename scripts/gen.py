@@ -175,10 +175,13 @@ PACKAGES = {
         "grammars": [
             ("c", crate("tree-sitter-c", "0.24.2"), ["queries/highlights.scm"], None, ["c", "h"], [], []),
             # The C++ query adds to the C one, as in Skink.
-            ("cpp", crate("tree-sitter-cpp", "0.23.4"), ["@c:queries/highlights.scm", "queries/highlights.scm"], None, ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"], [], ["c++"]),
+            ("cpp", crate("tree-sitter-cpp", "0.23.4"), ["@c:queries/highlights.scm", "queries/highlights.scm"], None, ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp"], [], ["c++"]),
         ],
         "tools": [CLANGD],
-        "lsp": [("cpp", ["clangd"], ["c", "h", "cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp"], ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt"])],
+        # No CMakeLists.txt: every CMake subdirectory has one, and each
+        # root starts (and indexes) its own clangd.
+        "lsp": [("cpp", ["clangd"], ["c", "h", "cpp", "cc", "cxx", "hpp", "hh", "hxx", "ipp", "inl", "tpp"], ["compile_commands.json", "compile_flags.txt", ".clangd"])],
+        "version": "0.2.1",
     },
     "csharp": {
         "description": "C#: grammar, and csharp-ls (dotnet tool install -g csharp-ls) when installed",
